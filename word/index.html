@@ -1,14 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Word — coming soon — GO-V Games</title>
-<meta name="robots" content="noindex">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Word — GO-V Games</title>
+<meta name="description" content="A daily five-letter word game with a dictionary drawn from the estate's Wiktionary mirror. Six guesses, shareable result, no account.">
+<link rel="canonical" href="https://games.go-v.org/word/">
+<meta property="og:title" content="Daily Word — GO-V Games">
+<meta property="og:description" content="Six guesses, one five-letter word, a dictionary with a source. No account, no ads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://games.go-v.org/word/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/games.css">
-</head><body>
-<header class="top"><a class="brand" href="/">GO-V Games</a></header>
-<main><section class="hero">
-<p class="eyebrow">In build</p>
-<h1>A five-letter word,<br>once a day.</h1>
-<p class="lede">The word game will validate guesses against the estate's Wiktionary mirror, so a guess is a real word and the answer has a citation. It ships when that check is honest.</p>
-<a class="cta" href="/sudoku/">Play Sudoku now <span aria-hidden="true">→</span></a>
-</section></main></body></html>
+<style>
+.word-wrap{max-width:520px;margin:0 auto}
+.grid{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;margin:0 auto 18px}
+.grow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tile{aspect-ratio:1/1;display:grid;place-items:center;border:2px solid var(--line);
+border-radius:8px;font-size:clamp(22px,7vw,34px);font-weight:800;text-transform:uppercase;
+background:var(--cell);color:var(--fg);transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.tile.filled{border-color:var(--mut);animation:pop .12s ease}
+.tile.good{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.tile.near{background:#a8761a;border-color:#a8761a;color:#fff}
+.tile.bad{background:#2a3340;border-color:#2a3340;color:#aab4c4}
+.tile.flip{animation:flip .42s ease}
+@keyframes pop{from{transform:scale(.94)}to{transform:none}}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.kb{display:grid;gap:6px;margin-top:8px}
+.kb .r{display:flex;gap:5px;justify-content:center}
+.key{min-width:30px;height:46px;padding:0 9px;border-radius:8px;border:1px solid var(--line);
+background:var(--panel-2);color:var(--fg);font:600 13px/1 inherit;text-transform:uppercase;cursor:pointer}
+.key.wide{min-width:52px;font-size:11px}
+.key.good{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.key.near{background:#a8761a;border-color:#a8761a;color:#fff}
+.key.bad{background:#2a3340;border-color:#2a3340;color:#7c8698}
+.hint{color:var(--mut);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="GO-V Games">GO-V Games</a>
+  <nav aria-label="Games">
+    <a href="/sudoku/">Sudoku</a>
+    <a href="/word/" aria-current="page">Word</a>
+    <a href="https://github.com/kleinnner/go-v-games">Source</a>
+  </nav>
+</header>
+<main>
+  <div class="hud" style="justify-content:center">
+    <div id="stats" aria-live="polite"></div>
+    <div style="color:var(--mut);font-size:13px">Board <span id="daylabel">#1</span></div>
+  </div>
+  <div class="word-wrap">
+    <div class="grid" id="grid" role="grid" aria-label="Six guesses of five letters"></div>
+    <div class="kb" id="kb" aria-label="Keyboard"></div>
+    <p class="hint" id="hint">Guess the five-letter word in six tries. Every guess must be in the dictionary.</p>
+    <p class="hint"><a href="/">All games</a> · <a href="/sudoku/">Sudoku</a></p>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2 id="wintitle">Solved.</h2>
+    <p id="subtitle"></p>
+    <pre id="sharetext"></pre>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" id="copyshare" style="background:var(--accent);border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;color:#fff;border:0;cursor:pointer">Copy result</button>
+      <button type="button" id="closeoverlay" style="background:var(--panel-2);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer">Close</button>
+    </div>
+  </div>
+</div>
+<script src="/assets/word-data.js" defer></script>
+<script src="/assets/word.js" defer></script>
+</body>
+</html>

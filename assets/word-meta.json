@@ -1,0 +1,10 @@
+{
+ "accepted": 55741,
+ "answers": 660,
+ "missing_from_mirror": [
+  "steel",
+  "truck"
+ ],
+ "source": "dictionary.db (Wiktionary mirror)",
+ "licence": "CC BY-SA 3.0 (Wiktionary)"
+}
