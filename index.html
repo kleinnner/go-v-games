@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GO-V Games — a small daily puzzle</title>
+<meta name="description" content="A fast, open-source daily puzzle from the GO-V estate. No account, no ads, no tracking. Sudoku today; more games as they are built.">
+<link rel="canonical" href="https://games.go-v.org/">
+<meta property="og:title" content="GO-V Games">
+<meta property="og:description" content="A fast, open-source daily puzzle. No account, no ads, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://games.go-v.org/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/games.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GO-V Games","url":"https://games.go-v.org/","publisher":{"@type":"Organization","name":"Anticloud FZ LLE","url":"https://go-v.org/"},"description":"Open-source daily puzzles from the GO-V public data estate."}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://go-v.org/" aria-label="GO-V home">GO-V</a>
+  <nav aria-label="Games">
+    <a href="/sudoku/" aria-current="page">Sudoku</a>
+    <a href="/word/" class="soon">Word <span>soon</span></a>
+    <a href="https://github.com/kleinnner/go-v-games">Source</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Daily puzzle</p>
+    <h1>One board a day.<br>No account, no ads.</h1>
+    <p class="lede">A deterministic daily puzzle, generated in your browser, saved on your device. Same board for everyone, no server round trip.</p>
+    <a class="cta" href="/sudoku/">Play today's Sudoku <span aria-hidden="true">→</span></a>
+    <p class="meta">Open source, Apache 2.0 · works offline once loaded · keyboard and screen-reader friendly</p>
+  </section>
+
+  <section class="cards" aria-label="All games">
+    <article class="card">
+      <h2>Sudoku</h2>
+      <p>Nine rows, nine columns, nine boxes. Notes, hints, mistakes and a share card. Easy, medium and hard boards.</p>
+      <a href="/sudoku/">Play →</a>
+    </article>
+    <article class="card">
+      <h2>Word</h2>
+      <p>A five-letter daily word with a permissive dictionary drawn from the estate's own Wiktionary mirror. In build.</p>
+      <span class="pill">soon</span>
+    </article>
+    <article class="card">
+      <h2>Connections</h2>
+      <p>Group sixteen terms by the corpus they come from. In design; needs a category generator that cannot lie.</p>
+      <span class="pill">soon</span>
+    </article>
+  </section>
+
+  <section class="note">
+    <h2>Why games on a data estate?</h2>
+    <p>The estate is 62 read-only corpora. A game is the smallest honest demo of the infrastructure: static, fast, deterministic, no tracking, and it links every answer back to a source. The code is Apache 2.0 so you can run your own.</p>
+  </section>
+</main>
+<footer>
+  <p>Anticloud FZ LLE · <a href="https://go-v.org/">go-v.org</a> · <a href="https://go-v.org/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

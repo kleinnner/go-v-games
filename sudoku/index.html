@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Sudoku — GO-V Games</title>
+<meta name="description" content="A deterministic daily Sudoku. Easy, medium and hard boards, notes and hints, keyboard and screen-reader friendly. No account, no ads, no tracking.">
+<link rel="canonical" href="https://games.go-v.org/sudoku/">
+<meta property="og:title" content="Daily Sudoku — GO-V Games">
+<meta property="og:description" content="One board a day. Notes, hints, mistakes, share card. No account, no ads, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://games.go-v.org/sudoku/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/games.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="GO-V Games">GO-V Games</a>
+  <nav aria-label="Games">
+    <a href="/sudoku/" aria-current="page">Sudoku</a>
+    <a href="/word/" class="soon">Word <span>soon</span></a>
+    <a href="https://github.com/kleinnner/go-v-games">Source</a>
+  </nav>
+</header>
+<main>
+  <div class="hud">
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button type="button" data-level="easy">Easy</button>
+      <button type="button" data-level="medium">Medium</button>
+      <button type="button" data-level="hard">Hard</button>
+    </div>
+    <div id="stats" aria-live="polite"></div>
+    <div style="margin-left:auto;color:var(--mut);font-size:13px">Board <span id="daylabel">#1</span></div>
+  </div>
+
+  <div class="game-wrap">
+    <div>
+      <div class="board-shell">
+        <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
+      </div>
+      <div class="pad" id="pad" aria-label="Number pad"></div>
+    </div>
+
+    <aside class="side">
+      <h2>How to play</h2>
+      <p>Fill every row, column and 3×3 box with 1–9. Tap a cell, then a number. Tap a number again while Notes is on to pencil a candidate.</p>
+      <div class="row">
+        <button type="button" id="notesbtn" aria-pressed="false">Notes <span class="kbd">N</span></button>
+        <button type="button" id="hintbtn">Hint <span class="kbd">H</span></button>
+        <button type="button" id="restart">Restart</button>
+      </div>
+      <p style="margin-top:16px">Keyboard: <span class="kbd">1–9</span> place, <span class="kbd">0</span> erase, arrows move, <span class="kbd">N</span> notes, <span class="kbd">H</span> hint.</p>
+      <p>Progress is saved on this device only. The board is generated from the date, so everyone gets the same puzzle and it works offline after the first load.</p>
+      <p style="margin:0"><a href="/">All games</a> · <a href="https://go-v.org/llms.txt">llms.txt</a></p>
+    </aside>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="wintitle">
+  <div class="sheet">
+    <h2 id="wintitle">Solved.</h2>
+    <p><b id="wintime">0:00</b> · board <span id="daylabel2"></span></p>
+    <pre id="sharetext"></pre>
+    <div class="row" style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" class="primary" id="copyshare" style="background:var(--accent);border-color:var(--accent);color:#fff;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer">Copy result</button>
+      <button type="button" id="closeoverlay" style="background:var(--panel-2);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer">Close</button>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="padding:20px">This puzzle runs in your browser. Enable JavaScript to play.</p></noscript>
+<script src="/assets/sudoku-core.js" defer></script>
+<script src="/assets/sudoku.js" defer></script>
+</body>
+</html>

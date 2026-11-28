@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://games.go-v.org/sitemap.xml
+# LLM index: https://games.go-v.org/llms.txt

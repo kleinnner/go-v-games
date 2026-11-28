@@ -1,0 +1,25 @@
+# GO-V Games
+
+> Open-source daily puzzles from the GO-V public data estate. Static, deterministic,
+> no account, no ads, no third-party scripts.
+
+Owner: Anticloud FZ LLE — Lois-Kleinner Alpasan (ops@go-v.org)
+Licence: Apache 2.0 for the game code; page text CC BY 4.0
+Source: https://github.com/kleinnner/go-v-games
+
+## Games
+- /sudoku/ — deterministic daily Sudoku. Easy, medium and hard boards; notes,
+  hints, mistake counter, share text. Generated in the browser from the date, so
+  the same board for everyone and no server round trip. Works offline once loaded.
+- /word/ — five-letter word game, in build; guesses will be validated against the
+  estate's Wiktionary mirror so every accepted word has a source.
+
+## How the daily board is chosen
+Board number = days since 2024-01-01 UTC. The generator is seeded from that
+number and the difficulty, fills a grid by randomised backtracking, then removes
+cells only while the solution stays unique. The same date and difficulty produce
+the same board in every browser.
+
+## Embedding
+No API is required. The puzzle is static; progress is stored in localStorage on
+the device. No cookies, no analytics, no fingerprinting.
